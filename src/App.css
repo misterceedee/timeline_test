@@ -1,0 +1,7 @@
+.path-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  color: #fff; /* your SVG's stroke was white; use whatever suits your background */
+}
