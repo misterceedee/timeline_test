@@ -12,7 +12,11 @@ function App() {
   return (
     <main
       className="page"
-      style={{ color: sky.ink, '--sky-fade': `${SKY_FADE_S}s` }}
+      style={{
+        color: sky.ink,
+        '--sky-fade': `${SKY_FADE_S}s`,
+        '--text-ink': sky.textInk,
+      }}
     >
       <SkyBackground background={sky.background} />
       <CardPath />

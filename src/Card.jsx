@@ -14,11 +14,18 @@ export default function Card({ card, index, onSelect }) {
         data-tone={card.tone}
         aria-label={`${card.term}, week ${card.week}`}
         onClick={() => onSelect?.(card)}
-        whileHover={{ scale: 1.1 }}
-        transition={{ duration: 0.15 }}
+        whileHover={{ scale: 1.5, zIndex: 1 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 10 }}
       >
-        <span className="card-week">{card.week}</span>
-        <span className="card-term">{card.termShort}</span>
+        <div className="card-wrapper">
+          <div className="card-wrapper-upper">
+            <p className="card-week">{card.week}</p>
+            <p className="card-term">{card.termShort}</p>
+          </div>
+          <div className="card-wrapper-lower">
+            <p className="card-focus">{card.focus}</p>
+          </div>
+        </div>
       </motion.button>
     </motion.div>
   );

@@ -18,37 +18,76 @@ const gradientDuskVioletSky =
 const gradientMidnightSky =
   'linear-gradient(180deg, #04060f 0%, #0a1024 33%, #14213f 66%, #22355e 100%)';
 
-// skyGradients.js
-// ...the nine gradient consts stay exactly as they are...
-
-const INK_LIGHT = '#ffffff';
+const INK_LIGHT_ALPHA = '#f8fafc7c';
+const INK_LIGHT = '#f8fafc';
+const INK_DARK_ALPHA = '#11182725';
 const INK_DARK = '#111827';
 
-export const SKY_FADE_S = 3; // shared by the background fade and the ink fade
+export const SKY_FADE_S = 3;
 
 export function getSky(date = new Date()) {
   const hour = date.getHours() + date.getMinutes() / 60;
 
   switch (true) {
     case hour < 4.5:
-      return { background: gradientMidnightSky, ink: INK_LIGHT };
+      return {
+        background: gradientMidnightSky,
+        ink: INK_LIGHT_ALPHA,
+        textInk: INK_LIGHT,
+      };
     case hour < 5.75:
-      return { background: gradientAstronomicalDawnSky, ink: INK_LIGHT };
+      return {
+        background: gradientAstronomicalDawnSky,
+        ink: INK_LIGHT_ALPHA,
+        textInk: INK_LIGHT,
+      };
     case hour < 6.5:
-      return { background: gradientBlueHourSky, ink: INK_LIGHT };
+      return {
+        background: gradientBlueHourSky,
+        ink: INK_LIGHT_ALPHA,
+        textInk: INK_LIGHT,
+      };
     case hour < 7.5:
-      return { background: gradientFirstLightSky, ink: INK_DARK };
+      return {
+        background: gradientFirstLightSky,
+        ink: INK_DARK_ALPHA,
+        textInk: INK_DARK,
+      };
     case hour < 14.5:
-      return { background: gradientHighNoonSky, ink: INK_DARK };
+      return {
+        background: gradientHighNoonSky,
+        ink: INK_DARK_ALPHA,
+        textInk: INK_DARK,
+      };
     case hour < 17:
-      return { background: gradientAfternoonGoldSky, ink: INK_DARK };
+      return {
+        background: gradientAfternoonGoldSky,
+        ink: INK_DARK_ALPHA,
+        textInk: INK_DARK,
+      };
     case hour < 18.5:
-      return { background: gradientGoldenHourSky, ink: INK_DARK };
+      return {
+        background: gradientGoldenHourSky,
+        ink: INK_DARK_ALPHA,
+        textInk: INK_DARK,
+      };
     case hour < 19.5:
-      return { background: gradientSunsetFireSky, ink: INK_LIGHT };
+      return {
+        background: gradientSunsetFireSky,
+        ink: INK_LIGHT_ALPHA,
+        textInk: INK_LIGHT,
+      };
     case hour < 20.5:
-      return { background: gradientDuskVioletSky, ink: INK_LIGHT };
+      return {
+        background: gradientDuskVioletSky,
+        ink: INK_LIGHT_ALPHA,
+        textInk: INK_LIGHT,
+      };
     default:
-      return { background: gradientMidnightSky, ink: INK_LIGHT };
+      return {
+        background: gradientMidnightSky,
+        ink: INK_LIGHT_ALPHA,
+        textInk: INK_LIGHT,
+      };
   }
 }

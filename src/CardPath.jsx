@@ -1,4 +1,3 @@
-// CardPath.jsx
 import { useRef, useMemo, useState, useLayoutEffect } from 'react';
 import { motion } from 'motion/react';
 import { useWindowSize } from './useWindowSize';
@@ -7,30 +6,35 @@ import CardList from './CardList';
 import weeks from './data/weeks.json';
 
 const PAD = 12;
+const PORTRAIT_SCREENS = 3; // portrait stage = 3 x viewport height (300vh)
+const EDGE = 8;
 
 export default function CardPath() {
   const { w, h } = useWindowSize();
   const pathRef = useRef(null);
-  const [layout, setLayout] = useState({ points: [], cardWidth: 0 });
+  const [layout, setLayout] = useState({
+    points: [],
+    cardSize: { w: 0, h: 0 },
+  });
 
   const portrait = w < h;
+  const stageH = portrait ? h * PORTRAIT_SCREENS : h;
 
   const d = useMemo(() => {
     return portrait
       ? transformPath(SRC_D, {
           rotate: true,
           sx: w / SRC_H,
-          sy: (h - PAD * 2) / SRC_W,
+          sy: (stageH - PAD * 2) / SRC_W,
           oy: PAD,
         })
       : transformPath(SRC_D, {
           sx: (w - PAD * 2) / SRC_W,
-          sy: h / SRC_H,
+          sy: stageH / SRC_H,
           ox: PAD,
         });
-  }, [w, h, portrait]);
+  }, [w, stageH, portrait]);
 
-  // Measure the rendered path and place one card per week at even intervals.
   useLayoutEffect(() => {
     const path = pathRef.current;
     if (!path) return;
@@ -38,60 +42,56 @@ export default function CardPath() {
     const length = path.getTotalLength();
     const spacing = length / weeks.length;
 
-    // (i + 0.5) centres each card in its own equal slice of the path, so the
-    // gaps are even and the first and last cards don't hang off the ends.
     const points = weeks.map((_, i) => {
       const { x, y } = path.getPointAtLength(spacing * (i + 0.5));
       return { x, y };
     });
 
-    setLayout({ points, cardWidth: Math.min(spacing * 0.6, 120) });
-  }, [d]);
+    // Card shape: 5:7, tall on desktop, wide in portrait.
+    const short = Math.min(spacing * 0.6, 120);
+    const long = short * 1.4;
+    const base = portrait ? { w: long, h: short } : { w: short, h: long };
+
+    // Shrink to fit if the widest or tallest part of the path would push a
+    // card past the screen edge.
+    const xs = points.map((p) => p.x);
+    const ys = points.map((p) => p.y);
+    const roomW = 2 * Math.min(Math.min(...xs), w - Math.max(...xs)) - EDGE * 2;
+    const roomH =
+      2 * Math.min(Math.min(...ys), stageH - Math.max(...ys)) - EDGE * 2;
+    const fit = Math.min(1, roomW / base.w, roomH / base.h);
+
+    setLayout({ points, cardSize: { w: base.w * fit, h: base.h * fit } });
+  }, [d, portrait, w, stageH]);
 
   return (
-    <div className="path-stage">
+    <div className="path-stage" style={{ height: stageH }}>
       <svg
         className="path-svg"
         width={w}
-        height={h}
-        viewBox={`0 0 ${w} ${h}`}
+        height={stageH}
+        viewBox={`0 0 ${w} ${stageH}`}
         role="presentation"
       >
-        <defs>
-          {/* 1. The mask handles the Motion pathLength draw-in */}
-          <mask id="dotted-reveal-mask">
-            <motion.path
-              d={d}
-              fill="none"
-              stroke="white"
-              strokeWidth={8} // Slightly thicker than your visible stroke so dots aren't clipped
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.5, ease: 'easeInOut' }}
-            />
-          </mask>
-        </defs>
-
-        {/* 2. The visible path handles the dots */}
         <motion.path
           ref={pathRef}
           d={d}
           fill="none"
           stroke="currentColor"
-          strokeWidth={4}
-          strokeDasharray="0 14" // "0" + strokeLinecap="round" creates circular dots; "14" is the spacing
+          strokeWidth={5}
           strokeLinecap="round"
           strokeLinejoin="round"
-          mask="url(#dotted-reveal-mask)"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 1.5, ease: 'easeInOut' }}
+          filter="blur(50px)"
         />
       </svg>
 
       <CardList
         cards={weeks}
         points={layout.points}
-        cardWidth={layout.cardWidth}
+        cardSize={layout.cardSize}
       />
     </div>
   );

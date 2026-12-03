@@ -2,72 +2,82 @@
   {
     "id": "t1-w1",
     "term": "Term 1",
-    "termShort": "T1",
+    "termShort": "t1",
     "week": 1,
-    "tone": "pink"
+    "tone": "pink",
+    "focus": "skills"
   },
   {
     "id": "t1-w2",
     "term": "Term 1",
-    "termShort": "T1",
+    "termShort": "t1",
     "week": 2,
-    "tone": "pink"
+    "tone": "pink",
+    "focus": "skills"
   },
   {
     "id": "t1-w3",
     "term": "Term 1",
-    "termShort": "T1",
+    "termShort": "t1",
     "week": 3,
-    "tone": "pink"
+    "tone": "pink",
+    "focus": "skills"
   },
   {
     "id": "t1-w4",
     "term": "Term 1",
-    "termShort": "T1",
+    "termShort": "t1",
     "week": 4,
-    "tone": "blue"
+    "tone": "blue",
+    "focus": "product"
   },
   {
     "id": "t1-w5",
     "term": "Term 1",
-    "termShort": "T1",
+    "termShort": "t1",
     "week": 5,
-    "tone": "blue"
+    "tone": "blue",
+    "focus": "product"
   },
   {
     "id": "t1-w6",
     "term": "Term 1",
-    "termShort": "T1",
+    "termShort": "t1",
     "week": 6,
-    "tone": "blue"
+    "tone": "blue",
+    "focus": "product"
   },
   {
     "id": "t1-w7",
     "term": "Term 1",
-    "termShort": "T1",
+    "termShort": "t1",
     "week": 7,
-    "tone": "blue"
+    "tone": "blue",
+    "focus": "product"
   },
   {
     "id": "t1-w8",
     "term": "Term 1",
-    "termShort": "T1",
+    "termShort": "t1",
     "week": 8,
-    "tone": "blue"
+    "tone": "blue",
+    "focus": "product"
   },
   {
     "id": "t1-w9",
     "term": "Term 1",
-    "termShort": "T1",
+    "termShort": "t1",
     "week": 9,
-    "tone": "blue"
+    "tone": "blue",
+    "focus": "product"
   },
   {
     "id": "t1-w10",
     "term": "Term 1",
-    "termShort": "T1",
+    "termShort": "t1",
     "week": 10,
-    "tone": "blue"
+    "tone": "blue",
+    "focus": "product"
   },
   {
     "id": "break-w1",
@@ -86,64 +96,73 @@
   {
     "id": "t2-w1",
     "term": "Term 2",
-    "termShort": "T2",
+    "termShort": "t2",
     "week": 1,
-    "tone": "pink"
+    "tone": "green",
+    "focus": "spatial"
   },
   {
     "id": "t2-w2",
     "term": "Term 2",
-    "termShort": "T2",
+    "termShort": "t2",
     "week": 2,
-    "tone": "pink"
+    "tone": "green",
+    "focus": "spatial"
   },
   {
     "id": "t2-w3",
     "term": "Term 2",
-    "termShort": "T2",
+    "termShort": "t2",
     "week": 3,
-    "tone": "pink"
+    "tone": "green",
+    "focus": "spatial"
   },
   {
     "id": "t2-w4",
     "term": "Term 2",
-    "termShort": "T2",
+    "termShort": "t2",
     "week": 4,
-    "tone": "pink"
+    "tone": "green",
+    "focus": "spatial"
   },
   {
     "id": "t2-w5",
     "term": "Term 2",
-    "termShort": "T2",
+    "termShort": "t2",
     "week": 5,
-    "tone": "pink"
+    "tone": "green",
+    "focus": "spatial"
   },
   {
     "id": "t2-w6",
     "term": "Term 2",
-    "termShort": "T2",
+    "termShort": "t2",
     "week": 6,
-    "tone": "pink"
+    "tone": "green",
+    "focus": "spatial"
   },
   {
     "id": "t2-w7",
     "term": "Term 2",
-    "termShort": "T2",
+    "termShort": "t2",
     "week": 7,
-    "tone": "blue"
+    "tone": "pink",
+    "focus": "skills"
   },
   {
     "id": "t2-w8",
     "term": "Term 2",
-    "termShort": "T2",
+    "termShort": "t2",
     "week": 8,
-    "tone": "blue"
+    "tone": "pink",
+    "focus": "skills"
   },
   {
     "id": "t2-w9",
     "term": "Term 2",
-    "termShort": "T2",
+    "termShort": "t2",
     "week": 9,
-    "tone": "blue"
+    "tone": "pink",
+    "focus": "skills"
   }
 ]
