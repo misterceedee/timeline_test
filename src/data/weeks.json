@@ -1,0 +1,149 @@
+[
+  {
+    "id": "t1-w1",
+    "term": "Term 1",
+    "termShort": "T1",
+    "week": 1,
+    "tone": "pink"
+  },
+  {
+    "id": "t1-w2",
+    "term": "Term 1",
+    "termShort": "T1",
+    "week": 2,
+    "tone": "pink"
+  },
+  {
+    "id": "t1-w3",
+    "term": "Term 1",
+    "termShort": "T1",
+    "week": 3,
+    "tone": "pink"
+  },
+  {
+    "id": "t1-w4",
+    "term": "Term 1",
+    "termShort": "T1",
+    "week": 4,
+    "tone": "blue"
+  },
+  {
+    "id": "t1-w5",
+    "term": "Term 1",
+    "termShort": "T1",
+    "week": 5,
+    "tone": "blue"
+  },
+  {
+    "id": "t1-w6",
+    "term": "Term 1",
+    "termShort": "T1",
+    "week": 6,
+    "tone": "blue"
+  },
+  {
+    "id": "t1-w7",
+    "term": "Term 1",
+    "termShort": "T1",
+    "week": 7,
+    "tone": "blue"
+  },
+  {
+    "id": "t1-w8",
+    "term": "Term 1",
+    "termShort": "T1",
+    "week": 8,
+    "tone": "blue"
+  },
+  {
+    "id": "t1-w9",
+    "term": "Term 1",
+    "termShort": "T1",
+    "week": 9,
+    "tone": "blue"
+  },
+  {
+    "id": "t1-w10",
+    "term": "Term 1",
+    "termShort": "T1",
+    "week": 10,
+    "tone": "blue"
+  },
+  {
+    "id": "break-w1",
+    "term": "Break",
+    "termShort": "Break",
+    "week": 1,
+    "tone": "neutral"
+  },
+  {
+    "id": "break-w2",
+    "term": "Break",
+    "termShort": "Break",
+    "week": 2,
+    "tone": "neutral"
+  },
+  {
+    "id": "t2-w1",
+    "term": "Term 2",
+    "termShort": "T2",
+    "week": 1,
+    "tone": "pink"
+  },
+  {
+    "id": "t2-w2",
+    "term": "Term 2",
+    "termShort": "T2",
+    "week": 2,
+    "tone": "pink"
+  },
+  {
+    "id": "t2-w3",
+    "term": "Term 2",
+    "termShort": "T2",
+    "week": 3,
+    "tone": "pink"
+  },
+  {
+    "id": "t2-w4",
+    "term": "Term 2",
+    "termShort": "T2",
+    "week": 4,
+    "tone": "pink"
+  },
+  {
+    "id": "t2-w5",
+    "term": "Term 2",
+    "termShort": "T2",
+    "week": 5,
+    "tone": "pink"
+  },
+  {
+    "id": "t2-w6",
+    "term": "Term 2",
+    "termShort": "T2",
+    "week": 6,
+    "tone": "pink"
+  },
+  {
+    "id": "t2-w7",
+    "term": "Term 2",
+    "termShort": "T2",
+    "week": 7,
+    "tone": "blue"
+  },
+  {
+    "id": "t2-w8",
+    "term": "Term 2",
+    "termShort": "T2",
+    "week": 8,
+    "tone": "blue"
+  },
+  {
+    "id": "t2-w9",
+    "term": "Term 2",
+    "termShort": "T2",
+    "week": 9,
+    "tone": "blue"
+  }
+]

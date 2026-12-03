@@ -1,7 +1,96 @@
+/* App.css */
+.page {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh; /* tracks the visible area on mobile, ignored where unsupported */
+  transition: color var(--sky-fade, 3s) ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    transition: none;
+  }
+}
+
 .path-stage {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
-  color: #fff; /* your SVG's stroke was white; use whatever suits your background */
+}
+
+.path-svg {
+  display: block;
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sky-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.card-list {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none; /* only the cards themselves catch clicks */
+}
+
+.card-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.card {
+  --tone: 220 12% 80%; /* neutral (break weeks) */
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  width: var(--card-w);
+  aspect-ratio: 5 / 7; /* taller than wide: flip to 7 / 5 for landscape cards */
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: calc(var(--card-w) * 0.14);
+  background: hsl(var(--tone) / 0.92);
+  color: #111827;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.25);
+}
+
+.card[data-tone='pink'] {
+  --tone: 335 85% 72%;
+}
+.card[data-tone='blue'] {
+  --tone: 215 80% 64%;
+}
+
+.card:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px #111827,
+    0 0 0 5px #fff;
+}
+
+.card-week {
+  font-size: calc(var(--card-w) * 0.42);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.card-term {
+  font-size: max(9px, calc(var(--card-w) * 0.2));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
